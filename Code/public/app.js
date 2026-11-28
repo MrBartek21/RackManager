@@ -545,6 +545,7 @@ function renderStatus(message) {
   const peripherals = message.peripherals || {};
   const page = document.documentElement.dataset.page;
   const navCount = byId('device-count');
+  console.log(message);
 
 
   //if (navCount) navCount.textContent = String((message.devices || []).length);
@@ -618,6 +619,11 @@ function renderStatus(message) {
   byId('power-volt-state').textContent = Number.isFinite(peripherals['power-volt']) ? 'AKTYWNY' : 'NIEPODŁ.';
   byId('power-volt-state').classList.toggle('active-state', Number.isFinite(peripherals['power-volt']));
 
+  updateMetric('power-curr', peripherals['power-curr'], ' A');
+  byId('power-curr').classList.toggle('sensor-unavailable', !Number.isFinite(peripherals['power-curr']));
+  byId('power-curr-state').textContent = Number.isFinite(peripherals['power-curr']) ? 'AKTYWNY' : 'NIEPODŁ.';
+  byId('power-curr-state').classList.toggle('active-state', Number.isFinite(peripherals['power-curr']));
+
   updateMetric('power-watt', peripherals['power-watt'], ' W');
   byId('power-watt').classList.toggle('sensor-unavailable', !Number.isFinite(peripherals['power-watt']));
   byId('power-watt-state').textContent = Number.isFinite(peripherals['power-watt']) ? 'AKTYWNY' : 'NIEPODŁ.';
@@ -647,9 +653,9 @@ function renderStatus(message) {
 
 
 
-  byId('host-chip').textContent = data.platform || '—';
-  updateMetric('swap', data.swap);
-  byId('swap-progress').style.width = `${Math.max(0, Math.min(100, data.swap || 0))}%`;
+  //byId('host-chip').textContent = data.platform || '—';
+  //updateMetric('swap', data.swap);
+  //byId('swap-progress').style.width = `${Math.max(0, Math.min(100, data.swap || 0))}%`;
   byId('free-memory').innerHTML = `${formatBytes(data.memory?.freeBytes)}<small> GB</small>`;
   byId('load-average').textContent = Array.isArray(data.loadAverage) ? data.loadAverage[0].toFixed(2) : '—';
 
@@ -685,7 +691,7 @@ async function startApp() {
   setInterval(updateGithubVersionStatus, 10 * 60 * 1000);
   try {
     initializePage();
-    await loadServerCollections();
+    //await loadServerCollections();
     connect();
     if (document.documentElement.dataset.page === 'events' || document.documentElement.dataset.page === 'overview') {
       setInterval(refreshServerEvents, 5000);
@@ -693,6 +699,7 @@ async function startApp() {
   } catch (error) {
     document.querySelector('.main-content').insertAdjacentText('beforeend', `Nie udało się uruchomić panelu: ${error.message}`);
     console.error(error);
+    console.error(error.message);
   }
 }
 

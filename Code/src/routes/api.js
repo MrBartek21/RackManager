@@ -9,7 +9,7 @@ const { getEvents, addEvent, clearEvents } = require('../services/eventService')
 //const { getAutomations, saveAutomation, deleteAutomation, setAutomationEnabled } = require('../services/automationService');
 
 //const { executeCommand } = require('../services/commandService');
-const relayManager = require('../services/relayManager');
+const relayManager = require('../managers/relayManager');
 
 
 //const { registerAnnouncement, processIncomingCommand } = require('../services/multimaxMessageService');

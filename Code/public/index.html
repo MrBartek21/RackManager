@@ -97,6 +97,15 @@
 								<div class="unit-main">
 									<div class="unit-logo"><i class="bi bi-hdd-rack" aria-hidden="true"></i></div>
 									<div class="unit-details"><strong id="hostname">Oczekiwanie na system</strong><span id="platform">Połącz panel, aby zobaczyć szczegóły urządzenia</span></div>
+
+									<div class="resource-grid">
+										<div class="resource-item"><span>WOLNA PAMIĘĆ</span><strong id="free-memory">--<small> GB</small></strong>
+										</div>
+										<div class="resource-item"><span>ŚREDNIE OBCIĄŻENIE</span><strong id="load-average">--</strong>
+										</div>
+									</div>
+
+
 								</div>
 								<div class="unit-bottom"><span class="uptime" id="uptime">Uptime: --</span></div>
 							</div>
@@ -149,6 +158,11 @@
 									<span class="sensor-reading" id="power-watt">-- <small>W</small></span>
 									<span class="sensor-state" id="power-watt-state">NIEPODŁ.</span>
 								</div>
+								<div class="sensor-row"><span class="sensor-symbol"><i class="bi bi-lightning" aria-hidden="true"></i></span>
+									<div class="sensor-name"><strong>Pobór mocy</strong></div>
+									<span class="sensor-reading" id="power-curr">-- <small>A</small></span>
+									<span class="sensor-state" id="power-curr-state">NIEPODŁ.</span>
+								</div>
 
 								<div class="sensor-row"><span class="sensor-symbol"><i class="bi bi-plug" aria-hidden="true"></i></span>
 									<div class="sensor-name"><strong>Przekaźnik 1</strong></div>
@@ -172,27 +186,6 @@
 							</div>
 						</article>
 					</div>
-				</section>
-
-				<section class="bottom-grid">
-					<article class="panel system-panel">
-						<div class="panel-heading">
-							<div>
-								<h2>Zasoby systemowe</h2>
-							</div><span class="host-chip" id="host-chip">—</span>
-						</div>
-						<div class="resource-grid">
-							<div class="resource-item"><span>UŻYCIE SWAP</span><strong id="swap">--<small> %</small></strong>
-								<div class="mini-track"><span id="swap-progress"></span></div>
-							</div>
-							<div class="resource-item"><span>WOLNA PAMIĘĆ</span><strong id="free-memory">--<small> GB</small></strong>
-								<div class="mini-caption">z dostępnej pamięci RAM</div>
-							</div>
-							<div class="resource-item"><span>ŚREDNIE OBCIĄŻENIE</span><strong id="load-average">--</strong>
-								<div class="mini-caption">wartość systemowa</div>
-							</div>
-						</div>
-					</article>
 				</section>
 
 			</main>

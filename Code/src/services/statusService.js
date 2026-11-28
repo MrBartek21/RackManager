@@ -8,9 +8,7 @@ const { readPeripherals } = require('./peripheralsMetrics');
 //const { getDevices } = require('./deviceService');
 //const { processAutomations } = require('./automationService');
 
-
-//const { readRelayState, readRelayStates } = require('./relayService');
-const relayManager = require('./relayManager');
+const relayManager = require('../managers/relayManager');
 
 
 //const multiMaxTransport = require('./multimaxTransport');
@@ -51,7 +49,6 @@ const { addEvent } = require('./eventService');
 }*/
 
 function getStatus() {
-  //const isDemoMode = config.demoMode;
 
   const system = {
     ...readSystemMetrics(),
@@ -61,8 +58,8 @@ function getStatus() {
   const peripherals = readPeripherals();
 
   // Stany przekaźników zawsze pobieramy z relayManager.
-  peripherals.relay1 = config.relay1Gpio !== null ? relayManager.getRelayState(1) : null;
-  peripherals.relay2 = config.relay2Gpio !== null ? relayManager.getRelayState(2) : null;
+  //peripherals.relay1 = config.relay1Gpio !== null ? relayManager.getRelayState(1) : null;
+  //peripherals.relay2 = config.relay2Gpio !== null ? relayManager.getRelayState(2) : null;
 
   //const devices = getDevices();
   const devices = [];
@@ -73,7 +70,6 @@ function getStatus() {
   return {
     type: 'status',
     timestamp: new Date().toISOString(),
-    //demoMode: isDemoMode,
     system,
     peripherals,
     devices,
@@ -81,9 +77,7 @@ function getStatus() {
       configured: Boolean(config.multiMaxPort),
       connected: multiMaxTransport.isConnected(),
     },*/
-    relayControlConfigured:
-      config.relay1Gpio !== null &&
-      config.relay2Gpio !== null,
+    relayControlConfigured: config.relay1Gpio !== null && config.relay2Gpio !== null,
   };
 }
 
