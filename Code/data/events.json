@@ -1,1 +1,86 @@
-[]
+[
+  {
+    "id": "9552ca02-efa5-4bfb-a8af-92dfb3c9a38b",
+    "title": "Nieprawidłowe dane",
+    "detail": "Serwer wysłał wiadomość, której nie można odczytać.",
+    "kind": "yellow-dot",
+    "at": "2026-10-28T20:57:28.921Z"
+  },
+  {
+    "id": "e376f0b5-4418-45e4-996f-c6f557faa191",
+    "title": "Nieprawidłowe dane",
+    "detail": "Serwer wysłał wiadomość, której nie można odczytać.",
+    "kind": "yellow-dot",
+    "at": "2026-10-28T20:57:26.915Z"
+  },
+  {
+    "id": "b4ab7b64-21e9-4f1a-89a9-66e4fc034bf8",
+    "title": "Nieprawidłowe dane",
+    "detail": "Serwer wysłał wiadomość, której nie można odczytać.",
+    "kind": "yellow-dot",
+    "at": "2026-10-28T20:57:26.231Z"
+  },
+  {
+    "id": "11b7dc35-1e49-4b70-ad6e-e9112ddf6c2d",
+    "title": "Nieprawidłowe dane",
+    "detail": "Serwer wysłał wiadomość, której nie można odczytać.",
+    "kind": "yellow-dot",
+    "at": "2026-10-28T20:57:22.908Z"
+  },
+  {
+    "id": "1197f5f8-8c08-4fc1-b9c7-178b08ef5147",
+    "title": "Nieprawidłowe dane",
+    "detail": "Serwer wysłał wiadomość, której nie można odczytać.",
+    "kind": "yellow-dot",
+    "at": "2026-10-28T20:57:20.898Z"
+  },
+  {
+    "id": "68edbb8c-df0f-4950-a82c-ff54809dbd83",
+    "title": "Nieprawidłowe dane",
+    "detail": "Serwer wysłał wiadomość, której nie można odczytać.",
+    "kind": "yellow-dot",
+    "at": "2026-10-28T20:57:20.216Z"
+  },
+  {
+    "id": "3259f0e7-440c-400f-a82f-ab266129560d",
+    "title": "Nieprawidłowe dane",
+    "detail": "Serwer wysłał wiadomość, której nie można odczytać.",
+    "kind": "yellow-dot",
+    "at": "2026-10-28T20:57:16.883Z"
+  },
+  {
+    "id": "a9d1c0ef-8774-4ad8-a52a-1e986cf797f4",
+    "title": "Nieprawidłowe dane",
+    "detail": "Serwer wysłał wiadomość, której nie można odczytać.",
+    "kind": "yellow-dot",
+    "at": "2026-10-28T20:57:14.875Z"
+  },
+  {
+    "id": "54ce76ca-58d5-4d7d-91bd-2ffc600f9236",
+    "title": "Nieprawidłowe dane",
+    "detail": "Serwer wysłał wiadomość, której nie można odczytać.",
+    "kind": "yellow-dot",
+    "at": "2026-10-28T20:57:14.236Z"
+  },
+  {
+    "id": "af450e3e-8dde-4df7-92be-b691d2f41e35",
+    "title": "Nieprawidłowe dane",
+    "detail": "Serwer wysłał wiadomość, której nie można odczytać.",
+    "kind": "yellow-dot",
+    "at": "2026-10-28T20:57:10.863Z"
+  },
+  {
+    "id": "7c08ebcb-ee0f-43a8-963c-12867ce60659",
+    "title": "Nieprawidłowe dane",
+    "detail": "Serwer wysłał wiadomość, której nie można odczytać.",
+    "kind": "yellow-dot",
+    "at": "2026-10-28T20:57:08.861Z"
+  },
+  {
+    "id": "22477fb6-ed33-42f2-a2d2-ce9e245df8ff",
+    "title": "Nieprawidłowe dane",
+    "detail": "Serwer wysłał wiadomość, której nie można odczytać.",
+    "kind": "yellow-dot",
+    "at": "2026-10-28T20:57:08.418Z"
+  }
+]
