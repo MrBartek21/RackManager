@@ -1,0 +1,12 @@
+#pragma once
+#define MM_NODE_ID 3
+#define MM_MASTER_ID 1
+#define MM_RS485_RX 3
+#define MM_RS485_TX 2
+#define MM_RS485_DE_RE 8
+#define MM_BAUD_RATE 9600
+#define MM_DATA_INTERVAL_MS 500
+#define MM_HEARTBEAT_INTERVAL_MS 1000
+#define MM_DEVICE_UID "MM-NODE-003"
+#define MM_DEVICE_MODEL "MultiMax V4 Nano"
+#define MM_FIRMWARE_VERSION 7
