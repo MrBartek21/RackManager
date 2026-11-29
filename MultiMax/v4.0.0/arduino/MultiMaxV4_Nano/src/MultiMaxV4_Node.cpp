@@ -40,6 +40,9 @@
 
 // Stage 3 identity. Change DEVICE_UID per physical Nano; it is persisted in EEPROM.
 #define DEVICE_MODEL MM_DEVICE_MODEL
+#define HARDWARE_VERSION MM_HARDWARE_VERSION
+#define BOOTLOADER_VERSION MM_BOOTLOADER_VERSION
+#define PROTOCOL_VERSION MM_PROTOCOL_VERSION
 #define FIRMWARE_VERSION MM_FIRMWARE_VERSION
 #define DEVICE_UID MM_DEVICE_UID
 #define DATA_INTERVAL_MS MM_DATA_INTERVAL_MS
@@ -57,6 +60,8 @@ uint8_t encodedLength = 0;
 char persistentUid[24];
 MultiMaxCommand pendingCommand;
 bool commandPending = false;
+bool discoveryPending = false;
+uint32_t discoveryDueAt = 0;
 
 // Forward declarations required because this file is compiled as C++, not as an Arduino .ino.
 void pollBus();
@@ -399,8 +404,11 @@ Serial.println(payloadLength);
     if (pendingCommand.name[0] == '\0') sscanf(text, "%15s", pendingCommand.name);
     commandPending = pendingCommand.name[0] != '\0';
     if (!strcmp(pendingCommand.name, "DISCOVERY")) {
-      sendHello();
-      sendNodeInfo();
+      // Schedule a separate response slot. Do not block inside the RX handler:
+      // at 9600 bps the complete discovery exchange takes much longer than 25 ms.
+      const uint8_t discoverySlot = (NODE_ID > 0) ? ((NODE_ID - 1) % 8) : 0;
+      discoveryDueAt = millis() + 250UL * discoverySlot;
+      discoveryPending = true;
       commandPending = false;
     }
   }
@@ -474,13 +482,13 @@ void pollBus() {
 
 void sendHello() {
   char message[96];
-  snprintf(message, sizeof(message), "uid=%s;model=%s;fw=%u;proto=1;addr=%u", persistentUid, DEVICE_MODEL, FIRMWARE_VERSION, NODE_ID);
+  snprintf(message, sizeof(message), "uid=%s;model=%s;fw=%u;proto=%u;addr=%u", persistentUid, DEVICE_MODEL, FIRMWARE_VERSION, PROTOCOL_VERSION, NODE_ID);
 
   sendFrame(
     MASTER_ID,
     TYPE_HELLO,
     (const uint8_t*)message,
-    sizeof(message) - 1,
+    strlen(message),
     true
   );
 }
@@ -492,8 +500,8 @@ void sendHeartbeat() {
 }
 
 void sendNodeInfo() {
-  char message[72];
-  snprintf(message, sizeof(message), "uid=%s;id=%u;fw=%u;hw=1;uptime=%lu;bootloader=1", persistentUid, NODE_ID, FIRMWARE_VERSION, millis() / 1000UL);
+  char message[96];
+  snprintf(message, sizeof(message), "uid=%s;id=%u;fw=%u;hw=%u;uptime=%lu;bootloader=%u;proto=%u", persistentUid, NODE_ID, FIRMWARE_VERSION, HARDWARE_VERSION, millis() / 1000UL, BOOTLOADER_VERSION, PROTOCOL_VERSION);
   sendFrame(MASTER_ID, TYPE_NODE_INFO, (const uint8_t*)message, strlen(message), true);
   const char capabilities[] = "uid=%s;commands=GET_STATUS,REBOOT,SET_TIME,SET_STATUS;devices=relay:1,led:1";
   char caps[96];
@@ -547,6 +555,12 @@ void MultiMaxV4Node::begin() {
 
 void MultiMaxV4Node::update() {
   pollBus();
+
+  if (discoveryPending && (int32_t)(millis() - discoveryDueAt) >= 0) {
+    discoveryPending = false;
+    sendHello();
+    sendNodeInfo();
+  }
 
   if (millis() - lastTelemetry >= DATA_INTERVAL_MS) {
     lastTelemetry = millis();
