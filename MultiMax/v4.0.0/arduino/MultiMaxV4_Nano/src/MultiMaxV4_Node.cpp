@@ -61,6 +61,8 @@ bool commandPending = false;
 // Forward declarations required because this file is compiled as C++, not as an Arduino .ino.
 void pollBus();
 void sendAck(uint8_t destination, uint8_t acknowledgedSequence);
+void sendHello();
+void sendNodeInfo();
 
 
 volatile bool ackReceived = false;
@@ -396,6 +398,11 @@ Serial.println(payloadLength);
     if (state) sscanf(state + 6, "%7[^; ]", pendingCommand.state);
     if (pendingCommand.name[0] == '\0') sscanf(text, "%15s", pendingCommand.name);
     commandPending = pendingCommand.name[0] != '\0';
+    if (!strcmp(pendingCommand.name, "DISCOVERY")) {
+      sendHello();
+      sendNodeInfo();
+      commandPending = false;
+    }
   }
 }
 
